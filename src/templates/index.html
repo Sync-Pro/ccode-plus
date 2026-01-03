@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>To-Do List</title>
+    <style>
+        body { font-family: Arial, sans-serif; }
+        .task {
+            margin-bottom: 10px;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+        .task.done { background-color: #f0f0f0; text-decoration: line-through; color: #888; }
+    </style>
+</head>
+<body>
+    <h1>To-Do List</h1>
+
+    <form action="{{ url_for('add_task') }}" method="post">
+        <input type="text" name="content" placeholder="Add a new task" required>
+        <button type="submit">Add Task</button>
+    </form>
+
+    <h2>Tasks:</h2>
+    {% for task in tasks %}
+        <div class="task {% if task.done %}done{% endif %}">
+            {{ task.content }}
+            {% if not task.done %}
+                <form action="{{ url_for('mark_task_done', task_id=task.id) }}" method="post" style="display: inline; margin-left: 10px;">
+                    <button type="submit">Mark as Done</button>
+                </form>
+            {% endif %}
+        </div>
+    {% else %}
+        <p>No tasks yet!</p>
+    {% endfor %}
+</body>
+</html>

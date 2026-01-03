@@ -1,0 +1,12 @@
+langchain
+langchain-community
+langchain-openai
+langchain-anthropic
+langchain-google-genai
+typer
+rich
+pydantic
+pyyaml
+python-dotenv
+chromadb
+tiktoken
